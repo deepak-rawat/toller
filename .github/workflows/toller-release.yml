@@ -1,0 +1,103 @@
+name: Toller release
+
+on:
+  push:
+    tags: ["toller-v*"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing version tag, such as toller-v0.1.0
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: toller-release-${{ inputs.tag || github.ref_name }}
+  cancel-in-progress: false
+
+env:
+  TAG: ${{ inputs.tag || github.ref_name }}
+
+jobs:
+  build:
+    if: github.event_name == 'workflow_dispatch' || !github.event.deleted
+    runs-on: macos-26
+    timeout-minutes: 30
+    outputs:
+      sha: ${{ steps.version.outputs.sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: refs/tags/${{ env.TAG }}
+          persist-credentials: false
+      - name: Validate tag and app version
+        id: version
+        run: |
+          set -euo pipefail
+          version=$(plutil -extract CFBundleShortVersionString raw Resources/Info.plist)
+          if [[ ! "$TAG" =~ ^toller-v[0-9]+\.[0-9]+\.[0-9]+$ || "$TAG" != "toller-v$version" ]]; then
+            echo "::error::Expected tag toller-v$version to match the app version"
+            exit 1
+          fi
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+      - name: Build and check Toller
+        run: |
+          set -euo pipefail
+          ./build.sh
+          .build/release/TollerCoreChecks
+          codesign --verify --deep --strict .build/Toller.app
+          lipo -verify_arch arm64 .build/Toller.app/Contents/MacOS/Toller
+      - name: Package macOS disk image
+        run: |
+          set -euo pipefail
+          mkdir staging assets
+          ditto .build/Toller.app staging/Toller.app
+          ln -s /Applications staging/Applications
+          cd assets
+          dmg="$TAG-macos-arm64.dmg"
+          hdiutil create -volname Toller -srcfolder ../staging -format UDZO "$dmg"
+          hdiutil verify "$dmg"
+          shasum -a 256 "$dmg" > "$dmg.sha256"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: toller-macos
+          path: assets/
+          if-no-files-found: error
+
+  release:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: refs/tags/${{ env.TAG }}
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: toller-macos
+          path: assets
+      - name: Create draft release
+        env:
+          SOURCE_SHA: ${{ needs.build.outputs.sha }}
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          if [[ "$(git rev-parse HEAD)" != "$SOURCE_SHA" ]]; then
+            echo "::error::Release tag moved after the build"
+            exit 1
+          fi
+          gh release create "$TAG" assets/* --verify-tag --draft \
+            --title "Toller ${TAG#toller-v}" \
+            --notes "macOS 13.3+ on Apple Silicon. Ad-hoc signed, not notarized. The local model downloads separately. Source revision: $SOURCE_SHA."
+          if [[ "$(gh release view "$TAG" --json isDraft --jq .isDraft)" != true ]]; then
+            echo "::error::Expected the release to remain a draft"
+            exit 1
+          fi
+          url=$(gh release view "$TAG" --json url --jq .url)
+          echo "Review the [draft release]($url) before publishing manually." >> "$GITHUB_STEP_SUMMARY"

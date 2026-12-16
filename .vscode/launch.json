@@ -1,0 +1,44 @@
+{
+    "configurations": [
+        {
+            "type": "swift",
+            "request": "launch",
+            "args": [],
+            "cwd": "${workspaceFolder:toller}",
+            "name": "Debug Toller",
+            "target": "Toller",
+            "configuration": "debug",
+            "preLaunchTask": "swift: Build Debug Toller"
+        },
+        {
+            "type": "swift",
+            "request": "launch",
+            "args": [],
+            "cwd": "${workspaceFolder:toller}",
+            "name": "Release Toller",
+            "target": "Toller",
+            "configuration": "release",
+            "preLaunchTask": "swift: Build Release Toller"
+        },
+        {
+            "type": "swift",
+            "request": "launch",
+            "args": [],
+            "cwd": "${workspaceFolder:toller}",
+            "name": "Debug TollerCoreChecks",
+            "target": "TollerCoreChecks",
+            "configuration": "debug",
+            "preLaunchTask": "swift: Build Debug TollerCoreChecks"
+        },
+        {
+            "type": "swift",
+            "request": "launch",
+            "args": [],
+            "cwd": "${workspaceFolder:toller}",
+            "name": "Release TollerCoreChecks",
+            "target": "TollerCoreChecks",
+            "configuration": "release",
+            "preLaunchTask": "swift: Build Release TollerCoreChecks"
+        }
+    ]
+}

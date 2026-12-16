@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36">
+  <g transform="rotate(-7 18 18)">
+    <path fill-rule="evenodd" d="M6 8Q18 0 30 8Q35 12 35 20Q34 26 30 23Q28 31 18 33Q8 31 6 23Q2 26 1 20Q1 12 6 8ZM10 9L7 20Q9 28 18 30Q27 28 29 20L26 9Q18 5 10 9Z"/>
+    <circle cx="13" cy="17" r="2"/>
+    <circle cx="23" cy="17" r="2"/>
+    <path d="M14 22Q18 20 22 22Q22 25 18 27Q14 25 14 22Z"/>
+  </g>
+</svg>

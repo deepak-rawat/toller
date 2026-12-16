@@ -1,0 +1,13 @@
+.build/
+.swiftpm/
+.DS_Store
+.vscode/*
+!.vscode/launch.json
+*.gguf
+*.dmg
+*.app/
+.env
+.env.*
+!.env.example
+*.xcuserstate
+xcuserdata/

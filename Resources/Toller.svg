@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#56d4ce"/>
+      <stop offset="1" stop-color="#09617e"/>
+    </linearGradient>
+    <linearGradient id="fur" x2="0.25" y2="1">
+      <stop stop-color="#ffb14a"/>
+      <stop offset="0.55" stop-color="#ef7029"/>
+      <stop offset="1" stop-color="#b63d17"/>
+    </linearGradient>
+    <linearGradient id="ear" x2="0" y2="1">
+      <stop stop-color="#dc5723"/>
+      <stop offset="1" stop-color="#852719"/>
+    </linearGradient>
+    <linearGradient id="cream" x2="0" y2="1">
+      <stop stop-color="#fffef1"/>
+      <stop offset="1" stop-color="#ffdfb5"/>
+    </linearGradient>
+  </defs>
+  <rect x="98" y="110" width="828" height="828" rx="190" fill="#10324a" opacity=".2"/>
+  <rect x="96" y="96" width="832" height="832" rx="190" fill="url(#sky)"/>
+  <g transform="rotate(-7 512 512)">
+    <path fill="#093c53" opacity=".3" d="M240 502Q206 720 384 776Q512 908 640 776Q818 720 784 502Z"/>
+    <path fill="url(#ear)" d="M362 305Q266 259 180 445Q147 527 213 649Q246 696 318 566L512 390L706 566Q778 696 811 649Q877 527 844 445Q758 259 662 305Z"/>
+    <path fill="url(#fur)" d="M275 500Q271 296 460 256L438 227Q494 225 524 249L559 211L561 252Q747 274 749 500Q752 574 800 618L761 617L791 659Q748 724 639 754Q512 827 385 754Q276 724 233 659L263 617L224 618Q272 574 275 500Z"/>
+    <path fill="url(#cream)" d="M486 294Q509 271 538 294C566 334 512 432 601 539Q707 584 661 691Q626 804 512 804Q398 804 363 691Q317 584 423 539C512 432 458 334 486 294Z"/>
+    <path fill="none" stroke="#ffcb80" stroke-width="23" stroke-linecap="round" d="M334 438Q361 413 392 424M632 424Q663 413 690 438"/>
+    <g fill="#301f29">
+      <ellipse cx="373" cy="503" rx="35" ry="43"/>
+      <ellipse cx="651" cy="503" rx="35" ry="43"/>
+      <path d="M405 645Q462 675 512 638Q562 675 619 645Q599 753 512 753Q425 753 405 645Z"/>
+      <path d="M449 578C443 535 581 535 575 578Q571 611 512 634Q453 611 449 578Z"/>
+    </g>
+    <path d="M455 688Q512 668 569 688L569 729C569 812 455 812 455 729Z" fill="#ff7880"/>
+    <path d="M505 680H519L512 735Z" fill="#cf435f"/>
+    <path fill="none" stroke="#301f29" stroke-width="16" stroke-linecap="round" d="M512 611V639Q450 686 399 641M512 639Q574 686 625 641"/>
+    <g fill="white">
+      <circle cx="362" cy="488" r="11"/>
+      <circle cx="640" cy="488" r="11"/>
+      <path d="M477 572Q501 557 536 570" fill="none" stroke="white" stroke-width="9" stroke-linecap="round" opacity=".55"/>
+    </g>
+  </g>
+</svg>
