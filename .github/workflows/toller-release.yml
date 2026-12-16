@@ -48,7 +48,7 @@ jobs:
           ./build.sh
           .build/release/TollerCoreChecks
           codesign --verify --deep --strict .build/Toller.app
-          lipo -verify_arch arm64 .build/Toller.app/Contents/MacOS/Toller
+          lipo .build/Toller.app/Contents/MacOS/Toller -verify_arch arm64
       - name: Package macOS disk image
         run: |
           set -euo pipefail
@@ -59,7 +59,7 @@ jobs:
           dmg="$TAG-macos-arm64.dmg"
           hdiutil create -volname Toller -srcfolder ../staging -format UDZO "$dmg"
           hdiutil verify "$dmg"
-          shasum -a 256 "$dmg" > "$dmg.sha256"
+          shasum -a 256 "$dmg" | tee "$dmg.sha256"
       - uses: actions/upload-artifact@v4
         with:
           name: toller-macos
