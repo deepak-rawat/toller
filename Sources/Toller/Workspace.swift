@@ -27,13 +27,16 @@ final class Workspace: ObservableObject {
         change = ""
     }
 
-    func begin() {
+    func begin(replaceAndClose: (() -> Void)? = nil) {
         reset()
         preferences = Preferences()
         do {
             let target = try Field.capture()
             field = target
             draft = target.text
+            if let replaceAndClose {
+                run(draft, change: nil, replaceAndClose: replaceAndClose)
+            }
         } catch { notice = error.localizedDescription }
     }
 
@@ -64,7 +67,7 @@ final class Workspace: ObservableObject {
         run(session.current, change: request)
     }
 
-    private func run(_ text: String, change: String?) {
+    private func run(_ text: String, change: String?, replaceAndClose: (() -> Void)? = nil) {
         do { try Editor.validate(text) } catch { notice = error.localizedDescription; return }
         let provider = preferences
         let prompt = change.map { Prompts.refinement($0, prompt: provider.prompt) } ?? provider.prompt
@@ -96,6 +99,8 @@ final class Workspace: ObservableObject {
                 if let field, !field.unchanged {
                     self.field = nil
                     notice = "The original field changed or closed. Nothing was replaced."
+                } else if let replaceAndClose, field != nil {
+                    apply(result, close: replaceAndClose)
                 }
             } catch {
                 if !Task.isCancelled { phase = change == nil ? .draft : .review; notice = error.localizedDescription }

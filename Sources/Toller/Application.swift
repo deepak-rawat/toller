@@ -73,7 +73,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
         guard let button = item.button else { return }
         let event = NSApp.currentEvent
         guard event?.type == .rightMouseDown || event?.modifierFlags.contains(.control) == true else {
-            hotkey()
+            showPanel(automaticallyReplace: false)
             return
         }
         close()
@@ -104,9 +104,17 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
     }
 
     func hotkey() {
+        showPanel(automaticallyReplace: true)
+    }
+
+    private func showPanel(automaticallyReplace: Bool) {
         guard let button = item.button else { return }
         if panel.isShown { close(); return }
-        workspace.begin()
+        if automaticallyReplace {
+            workspace.begin(replaceAndClose: { [weak self] in self?.close() })
+        } else {
+            workspace.begin()
+        }
         NSApp.activate(ignoringOtherApps: true)
         panel.show(relativeTo: button.bounds, of: button, preferredEdge: .minY)
         panel.contentViewController?.view.window?.makeKey()
